@@ -12,6 +12,7 @@ public class PlayerScript : MonoBehaviour
     private int count;
     public TextMeshProUGUI countText;
     public GameObject winTextObject;
+    public GameObject restartBtn;
 
     void Start()
     {
@@ -19,6 +20,7 @@ public class PlayerScript : MonoBehaviour
         count = 0;
         SetCountText();
         winTextObject.SetActive(false);
+        restartBtn.SetActive(false);
     }
 
     void OnMove(InputValue movementValue)
@@ -32,6 +34,7 @@ public class PlayerScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            restartBtn.SetActive(true);
             Destroy(gameObject);
             winTextObject.gameObject.SetActive(true);
             winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
@@ -43,6 +46,7 @@ public class PlayerScript : MonoBehaviour
         countText.text = "Count: " + count.ToString();
         if (count >= 16)
        {
+            restartBtn.SetActive(true);
             Destroy(GameObject.FindGameObjectWithTag("Enemy"));
            winTextObject.SetActive(true);
        }
